@@ -1,0 +1,66 @@
+{
+  "name": "Pixel Blob",
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "scale": 2,
+  "facing": "right",
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 4,
+      "fps": 4
+    },
+    "walk": {
+      "file": "walk.png",
+      "frames": 4,
+      "fps": 8
+    },
+    "run": {
+      "file": "run.png",
+      "frames": 4,
+      "fps": 12
+    },
+    "sleep": {
+      "file": "sleep.png",
+      "frames": 2,
+      "fps": 1
+    },
+    "lieDown": {
+      "file": "rest.png",
+      "frames": [
+        0,
+        1,
+        2
+      ],
+      "fps": 6,
+      "loop": false
+    },
+    "lie": {
+      "file": "rest.png",
+      "frames": [
+        2
+      ],
+      "fps": 1
+    },
+    "getUp": {
+      "file": "rest.png",
+      "frames": [
+        2,
+        1,
+        0
+      ],
+      "fps": 6,
+      "loop": false
+    },
+    "play": {
+      "file": "play.png",
+      "frames": 4,
+      "fps": 8
+    },
+    "drag": {
+      "file": "drag.png",
+      "frames": 2,
+      "fps": 6
+    }
+  }
+}

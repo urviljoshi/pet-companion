@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'">
+  <title>Add a pet</title>
+  <link rel="stylesheet" href="wizard.css">
+  <script src="wizard.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <fieldset id="editor" class="editor">
+      <legend class="sr-only">Create your desktop pet</legend>
+      <header class="topbar">
+        <div class="heading"><span class="eyebrow">A little company for your desktop</span><h1>Add a pet<span aria-hidden="true"> ✦</span></h1><p>Bring your sprite sheets. We’ll bring them to life.</p></div>
+        <div class="pet-settings">
+          <div class="field name-field"><label for="pet-name">Pet name <span class="required-text">required</span></label><input id="pet-name" type="text" placeholder="e.g. Mochi" required autocomplete="off" maxlength="120"></div>
+          <div class="field"><label for="frame-size">Frame size</label><select id="frame-size" aria-describedby="size-hint"><option value="96">96 px</option><option value="128" selected>128 px</option><option value="152">152 px</option><option value="192">192 px</option></select><small id="size-hint">bigger = more detail</small></div>
+          <fieldset class="facing-field"><legend>Facing</legend><div class="segmented"><label><input type="radio" name="facing" value="right" checked aria-describedby="facing-hint"><span>Right →</span></label><label><input type="radio" name="facing" value="left" aria-describedby="facing-hint"><span>← Left</span></label></div><small id="facing-hint">which way the pet faces on your sheets</small></fieldset>
+        </div>
+      </header>
+      <details class="help">
+        <summary>How do I make sprite sheets?</summary>
+        <div class="help-body">
+          <p>Upload 2–4 clear photos of your pet to an AI image tool. Start with the reference prompt, then request a separate PNG sheet for each action. Keep the same character, size and facing direction throughout.</p>
+          <div class="prompt-heading"><h2>1. Make your character</h2><button type="button" class="small-button copy-button" data-copy="reference-prompt">Copy reference prompt</button></div>
+          <p id="reference-prompt" class="prompt">Turn this pet into a cute pixel-art game character, full body, side view facing right, clean dark outline, limited colour palette, transparent background. Keep its real markings and colours.</p>
+          <div class="prompt-heading"><h2>2. Make each action</h2><button type="button" class="small-button copy-button" data-copy="action-prompt">Copy action prompt</button></div>
+          <p id="action-prompt" class="prompt">Using the same pixel-art character, make a sprite sheet on a transparent background: a grid of 4 columns × 2 rows, 8 frames of a &lt;ACTION&gt; animation, the character facing right, the same size in every frame, evenly spaced, nothing overlapping, no text, no ground line.</p>
+          <p>Replace <code>&lt;ACTION&gt;</code> with one of these. Start with Idle and Walk; everything else is optional. For left-facing sheets, change “right” to “left” in both prompts.</p>
+          <dl class="action-ideas">
+            <dt>Idle</dt><dd>standing still, breathing, blinking once (seamless loop)</dd>
+            <dt>Walk</dt><dd>walk cycle (seamless loop)</dd>
+            <dt>Run</dt><dd>run cycle (seamless loop)</dd>
+            <dt>Sleep</dt><dd>curled up sleeping, small "z" floating up (loop)</dd>
+            <dt>Alert</dt><dd>looking around curiously / barking (loop)</dd>
+            <dt>Play</dt><dd>playful bow, jump, wagging tail (loop)</dd>
+            <dt>Rest</dt><dd>standing → sitting → lying down, rest, then standing back up (all on one sheet)</dd>
+            <dt>Drag</dt><dd>being lifted up, paws dangling (1–2 frames are enough)</dd>
+          </dl>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+      <main class="workspace">
+        <section class="slots-section" aria-labelledby="sheets-title"><div class="section-heading"><h2 id="sheets-title">Animation sheets</h2><span id="sheet-count">0 of 8 added</span></div><div id="slots" class="slots"></div></section>
+        <aside class="preview" aria-labelledby="preview-title">
+          <div class="section-heading"><h2 id="preview-title">Meet your pet</h2><span id="updating" role="status" hidden>Updating…</span></div>
+          <div id="preview-error" class="error-banner" role="alert" hidden></div>
+          <div id="empty-preview" class="empty-preview"><span class="empty-mark" aria-hidden="true">✦</span><p>Add Idle and Walk sheets to see your pet come alive</p><small>Your preview updates as you make changes.</small></div>
+          <div id="preview-content" hidden><figure class="stage-figure"><canvas id="stage" width="360" height="160" class="checkerboard" role="img" aria-label="Your pet walking back and forth"></canvas><figcaption>A little stroll across your desktop</figcaption></figure><div id="animation-tiles" class="animation-tiles"></div></div>
+          <ul id="warnings" class="warnings" aria-live="polite" hidden></ul>
+        </aside>
+      </main>
+    </fieldset>
+    <footer id="footer"><div class="footer-info"><span id="save-hint">Add a name, Idle and Walk to get started.</span><p id="save-error" class="error-text" role="alert" hidden></p></div><div class="footer-actions"><button id="cancel" type="button">Cancel</button><button id="save" type="button" class="primary" disabled>Save pet</button></div></footer>
+  </div>
+</body>
+</html>

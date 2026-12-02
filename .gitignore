@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+# Personal pets & raw source art never get committed.
+pets/*
+!pets/README.md
+!pets/pixel-blob/
+raw/
+dog_desktop_companion_sprites/
+*.log

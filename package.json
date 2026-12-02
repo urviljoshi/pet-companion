@@ -1,0 +1,55 @@
+{
+  "name": "pet-companion",
+  "version": "0.1.0",
+  "description": "Turn pixel-art sprite sheets of your own pet into a desktop companion that walks on your taskbar.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "import": "node tools/import-sheet.js",
+    "validate": "node tools/validate-pet.js",
+    "make-example": "node tools/make-example-pet.js",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.petcompanion.app",
+    "productName": "Pet Companion",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "pets/pixel-blob",
+        "to": "pets/pixel-blob"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": true
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true
+    },
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    }
+  }
+}
