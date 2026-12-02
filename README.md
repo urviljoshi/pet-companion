@@ -4,6 +4,16 @@ Turn your own pet into a pixel-art desktop companion that walks on your taskbar
 
 A friendly, open-source desktop pet built with Electron. Start with Pixel Blob, or bring your own pet to life.
 
+## Download
+
+**Windows:** grab **[Pet-Companion-Setup.exe from the latest release](https://github.com/urviljoshi/desktop-companion/releases/latest)** and run it. No Node.js needed.
+
+> Windows may show *"Windows protected your PC"* because the app isn't code-signed yet. Click **More info → Run anyway**.
+
+After installing, your pet appears on the taskbar. Right-click the tray icon (by the clock) to add your own pet, choose pets, change size or turn on start at login.
+
+macOS / Linux: run from source (below) for now.
+
 ## Features
 
 - Walks and runs along your taskbar.
@@ -14,7 +24,7 @@ A friendly, open-source desktop pet built with Electron. Start with Pixel Blob, 
 - Tray menu to choose pets, change size, start at login, and open the pets folder.
 - Bundled example **Pixel Blob**, ready to keep you company.
 
-## Quick start
+## Run from source
 
 Requires **Node.js 20+** and Git.
 
