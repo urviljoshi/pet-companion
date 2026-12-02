@@ -6,7 +6,7 @@ A friendly, open-source desktop pet built with Electron. Start with Pixel Blob, 
 
 ## Download
 
-**Windows:** grab **[Pet-Companion-Setup.exe from the latest release](https://github.com/urviljoshi/desktop-companion/releases/latest)** and run it. No Node.js needed.
+**Windows:** grab **[Pet-Companion-Setup.exe from the latest release](https://github.com/urviljoshi/pet-companion/releases/latest)** and run it. No Node.js needed.
 
 > Windows may show *"Windows protected your PC"* because the app isn't code-signed yet. Click **More info → Run anyway**.
 
@@ -29,8 +29,8 @@ macOS / Linux: run from source (below) for now.
 Requires **Node.js 20+** and Git.
 
 ```bash
-git clone https://github.com/urviljoshi/desktop-companion.git
-cd desktop-companion
+git clone https://github.com/urviljoshi/pet-companion.git
+cd pet-companion
 npm install
 npm start
 ```
